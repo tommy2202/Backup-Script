@@ -1,0 +1,41 @@
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Credentials and tokens (sensitive)
+token.pickle
+token.pickle.bak
+token.json
+credentials.json
+
+# Logs
+backup.log
+backup.log.*
+
+# Backup storage
+backup_storage/
+
+# Build artifacts
+*.exe
+rustup-init.exe
+vs_buildtools.exe
+
+# Generated launcher scripts
+run_backup.bat
+run_backup.sh
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup manifests
+.backup_manifest.json

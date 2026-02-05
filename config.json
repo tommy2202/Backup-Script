@@ -1,0 +1,13 @@
+{
+    "log_file": "backup.log",
+    "log_level": "INFO",
+    "max_log_size_mb": 5,
+    "log_backup_count": 3,
+    "compression_level": 5,
+    "default_backup_folder": "backup_storage",
+    "schedule_time": "02:00",
+    "min_password_length": 4,
+    "exclude_patterns": [],
+    "max_backups_to_keep": 0,
+    "google_drive_scopes": ["https://www.googleapis.com/auth/drive.file"]
+}

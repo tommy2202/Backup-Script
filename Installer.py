@@ -482,6 +482,25 @@ pause
         append_output(f"Failed to create batch file. Error:\n{e}\n\n")
         messagebox.showerror("Batch File Error", f"Failed to create batch file.\nError: {e}")
 
+
+def generate_run_backup_shell():
+    """Generate a shell script launcher for macOS/Linux."""
+    try:
+        shell_content = f"""#!/usr/bin/env bash
+cd "$(dirname "$0")"
+source {VENV_DIR}/bin/activate
+python {BACKUP_SCRIPT_NAME}
+"""
+        shell_filename = "run_backup.sh"
+        with open(shell_filename, 'w') as sf:
+            sf.write(shell_content)
+        os.chmod(shell_filename, 0o755)
+        append_output(f"Shell script '{shell_filename}' created successfully.\n\n")
+        messagebox.showinfo("Shell Script Created", f"Shell script '{shell_filename}' has been created.")
+    except Exception as e:
+        append_output(f"Failed to create shell script. Error:\n{e}\n\n")
+        messagebox.showerror("Shell Script Error", f"Failed to create shell script.\nError: {e}")
+
 # ------------------------------------------------------------------------
 # 6. Tkinter GUI
 # ------------------------------------------------------------------------
@@ -560,8 +579,11 @@ def run_installation_process():
     # 5. Install packages
     install_packages(None, env_vars=x64_env)
 
-    # 6. Generate batch file
-    generate_run_backup_batch()
+    # 6. Generate launcher script
+    if IS_WINDOWS:
+        generate_run_backup_batch()
+    else:
+        generate_run_backup_shell()
 
     enable_install_button()
 
@@ -571,7 +593,7 @@ def install_all():
 
 label = tk.Label(
     root,
-    text="Click the button below to set up the required packages.\nBackup script will need a new python).",
+    text="Click the button below to set up the required packages.\nBackup script will need a new Python.",
     font=("Arial", 12)
 )
 label.pack(pady=10)
